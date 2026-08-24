@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier Support Form - Staff Gathering 2026</title>
+  <style>
+    :root {
+      --maroon:#8e1b1b;
+      --maroon-dark:#651313;
+      --red:#b52a22;
+      --gold:#c99a3d;
+      --cream:#fff9f1;
+      --pale:#fff0cf;
+      --pink:#fdeaea;
+      --text:#2a2522;
+      --muted:#6e625d;
+      --border:#ead8c5;
+      --white:#ffffff;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(201,154,61,.13), transparent 34%),
+        radial-gradient(circle at 95% 15%, rgba(142,27,27,.08), transparent 30%),
+        #f7f1eb;
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    .page { width:min(1180px, calc(100% - 28px)); margin:28px auto 46px; }
+    .shell {
+      overflow:hidden;
+      border-radius:22px;
+      background:var(--cream);
+      border:1px solid #d8b999;
+      box-shadow:0 22px 70px rgba(87,41,24,.14);
+    }
+    .hero {
+      position:relative;
+      padding:30px 38px 24px;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.98), rgba(255,247,236,.94) 56%, rgba(255,241,221,.97)),
+        linear-gradient(180deg, #fff, #fcead2);
+      border-bottom:7px solid var(--maroon);
+    }
+    .hero::before, .hero::after {
+      content:"";
+      position:absolute;
+      bottom:-1px;
+      width:42%;
+      height:54px;
+      background:linear-gradient(145deg, transparent 46%, var(--gold) 47% 53%, var(--maroon) 54%);
+      opacity:.92;
+      pointer-events:none;
+    }
+    .hero::before { left:-10%; transform:skewX(-20deg); }
+    .hero::after { right:-10%; transform:scaleX(-1) skewX(-20deg); }
+    .hero-top { position:relative; z-index:2; display:grid; grid-template-columns:240px 1fr; gap:26px; align-items:center; }
+    .logo { width:210px; max-width:100%; height:auto; display:block; }
+    .hero-copy { text-align:center; }
+    .hero h1 { margin:0; color:var(--maroon); font-family:Georgia, 'Times New Roman', serif; font-size:clamp(30px,4vw,47px); line-height:1.05; }
+    .hero h2 { margin:7px 0 14px; font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:clamp(19px,2.4vw,27px); }
+    .tagline {
+      display:inline-block;
+      padding:9px 34px;
+      border-radius:999px;
+      color:#fff;
+      font-weight:700;
+      font-family:Georgia, 'Times New Roman', serif;
+      font-style:italic;
+      font-size:18px;
+      background:linear-gradient(180deg, #a51f1f, #741010);
+      box-shadow:0 5px 14px rgba(101,19,19,.23);
+    }
+    .company { position:relative; z-index:2; margin-top:24px; text-align:center; }
+    .company strong { display:block; color:var(--maroon); font-size:19px; letter-spacing:.2px; }
+    .company span { color:#574b44; font-size:14px; }
+    .body { padding:28px 32px 34px; }
+    .event-card {
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:16px;
+      align-items:center;
+      background:linear-gradient(90deg, #fff8e7, #fff2c9);
+      border:1px solid #e4c57e;
+      border-radius:14px;
+      padding:15px 18px;
+      margin-bottom:22px;
+    }
+    .event-icon { font-size:34px; }
+    .event-lines { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+    .event-line { font-size:14px; }
+    .event-line b { display:block; color:var(--maroon-dark); margin-bottom:3px; }
+    .grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; }
+    .field { grid-column:span 4; background:#fff; border:1px solid #eadfd4; border-radius:13px; padding:13px 14px 14px; box-shadow:0 3px 8px rgba(75,44,30,.04); }
+    .field.span-6 { grid-column:span 6; }
+    .field.span-12 { grid-column:span 12; }
+    label { display:block; font-weight:700; font-size:13px; margin-bottom:8px; color:#342b27; }
+    .req { color:#c32121; }
+    input, select, textarea {
+      width:100%;
+      border:1px solid #ded6cf;
+      border-radius:9px;
+      padding:12px 12px;
+      font:inherit;
+      color:var(--text);
+      background:#fff;
+      outline:none;
+      transition:.2s border-color,.2s box-shadow;
+    }
+    input:focus, select:focus, textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,154,61,.13); }
+    input[disabled] { background:#f6f3ef; color:#8b817a; }
+    textarea { min-height:110px; resize:vertical; }
+    .help { margin-top:7px; font-size:11.5px; color:var(--muted); line-height:1.45; }
+    .proposal {
+      margin:18px 0 0;
+      border:1px solid #e6b7b7;
+      border-radius:13px;
+      background:linear-gradient(90deg,#fff2f2,#fdeaea);
+      padding:14px 16px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .proposal-icon { font-size:27px; }
+    .proposal strong { color:var(--maroon); display:block; margin-bottom:3px; }
+    .proposal a { color:#1558c9; font-weight:700; word-break:break-word; }
+    .deadline {
+      margin-top:14px;
+      background:#fff7e7;
+      border-left:5px solid var(--gold);
+      padding:11px 14px;
+      font-size:13px;
+      border-radius:9px;
+    }
+    .actions { margin-top:24px; text-align:center; }
+    button {
+      border:0;
+      min-width:310px;
+      border-radius:11px;
+      padding:14px 24px;
+      color:#fff;
+      background:linear-gradient(180deg,#b21f1f,#820d0d);
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(142,27,27,.22);
+      transition:.18s transform,.18s opacity;
+    }
+    button:hover { transform:translateY(-1px); }
+    button:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+    .status { margin:16px auto 0; max-width:760px; padding:13px 15px; border-radius:10px; display:none; line-height:1.5; }
+    .status.ok { display:block; background:#edf8e9; border:1px solid #bddcae; color:#28651c; }
+    .status.error { display:block; background:#fdeaea; border:1px solid #efb8b8; color:#8a1818; }
+    .closed { text-align:center; padding:32px 10px; color:var(--maroon); font-weight:700; }
+    .footer { text-align:center; color:#7a6e67; font-size:12px; padding:18px 24px 4px; }
+    .loading-dot { display:inline-block; animation:pulse 1s infinite alternate; }
+    @keyframes pulse { from{opacity:.35} to{opacity:1} }
+    @media (max-width:820px) {
+      .page { width:min(100% - 16px, 720px); margin:10px auto 24px; }
+      .hero { padding:22px 18px; }
+      .hero-top { grid-template-columns:1fr; justify-items:center; gap:14px; }
+      .hero h1 { font-size:31px; }
+      .tagline { font-size:15px; padding:8px 18px; }
+      .body { padding:18px 14px 24px; }
+      .event-lines { grid-template-columns:1fr; }
+      .field, .field.span-6 { grid-column:span 12; }
+      button { min-width:0; width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <section class="hero">
+        <div class="hero-top">
+          <img id="logo" class="logo" alt="Chong Qing Hot Pot">
+          <div class="hero-copy">
+            <h1>Supplier Support Form</h1>
+            <h2>Dukung Suksesnya Staff Gathering 2026</h2>
+            <div class="tagline" id="theme"></div>
+          </div>
+        </div>
+        <div class="company">
+          <strong id="companyName"></strong>
+          <span>📍 <span id="companyAddress"></span></span>
+        </div>
+      </section>
+
+      <main class="body">
+        <div class="event-card">
+          <div class="event-icon">🗓️</div>
+          <div class="event-lines">
+            <div class="event-line"><b>Tema Gathering</b><span id="eventTheme"></span></div>
+            <div class="event-line"><b>Waktu Gathering</b><span id="eventDate"></span></div>
+            <div class="event-line"><b>Tempat</b><span id="eventPlace"></span></div>
+          </div>
+        </div>
+
+        <div id="closedMessage" class="closed" style="display:none;">
+          Periode pengiriman dukungan telah ditutup karena melewati batas waktu.
+        </div>
+
+        <form id="supportForm" novalidate>
+          <div class="grid">
+            <div class="field">
+              <label>Timestamp</label>
+              <input type="text" value="Otomatis terisi saat submit" disabled>
+            </div>
+
+            <div class="field">
+              <label for="supplierName">Nama Supplier <span class="req">*</span></label>
+              <input id="supplierName" name="supplierName" type="text" placeholder="Isi nama supplier" required>
+            </div>
+
+            <div class="field">
+              <label for="picName">Nama PIC <span class="req">*</span></label>
+              <input id="picName" name="picName" type="text" placeholder="Nama PIC / Contact person" required>
+            </div>
+
+            <div class="field span-6">
+              <label for="supplierEmail">Email Supplier <span class="req">*</span></label>
+              <input id="supplierEmail" name="supplierEmail" type="email" placeholder="nama@perusahaan.com" required>
+              <div class="help">PDF konfirmasi akan dikirim ke email ini dan otomatis di-CC ke email panitia.</div>
+            </div>
+
+            <div class="field span-6">
+              <label for="supportType">Jenis Support <span class="req">*</span></label>
+              <select id="supportType" name="supportType" required>
+                <option value="">Pilih jenis support</option>
+              </select>
+            </div>
+
+            <div class="field span-6">
+              <label for="supportDetail">Detail Support <span class="req">*</span></label>
+              <textarea id="supportDetail" name="supportDetail" placeholder="Contoh: 1 unit TV 43 inch / Rp 5.000.000" required></textarea>
+              <div class="help">Jika memilih Nominal / Transfer, isi angka nominal yang akan ditransfer. Contoh: 5000000 atau Rp 5.000.000.</div>
+            </div>
+
+            <div class="field span-6">
+              <label for="estimatedDate">Estimasi Tanggal Kirim <span class="req">*</span></label>
+              <input id="estimatedDate" name="estimatedDate" type="date" required>
+              <div class="help" id="deadlineHelp"></div>
+            </div>
+          </div>
+
+          <!-- PROPOSAL HANYA DITAMPILKAN SATU KALI -->
+          <div class="proposal">
+            <div class="proposal-icon">🔗</div>
+            <div>
+              <strong>Link File Proposal / Daftar Door Prize</strong>
+              <div class="help" style="margin:0 0 4px;">Jika ingin melihat bentuk door prize atau daftar door prize pada saat acara berlangsung, silakan akses:</div>
+              <a id="proposalLink" href="#" target="_blank" rel="noopener">Lihat Proposal / Daftar Door Prize</a>
+            </div>
+          </div>
+
+          <div class="deadline">⏰ Batas pengiriman support paling lambat: <strong id="deadlineText"></strong>.</div>
+
+          <div class="actions">
+            <button id="submitButton" type="submit">✈ Kirim Dukungan</button>
+          </div>
+          <div id="statusBox" class="status"></div>
+        </form>
+
+        <div class="footer">CENTRAL KITCHEN CHONGQING • Staff Gathering 2026</div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const APP = {
+      companyName:'CENTRAL KITCHEN CHONGQING',
+      companyAddress:'Jl. Raya Pos Pengumben No. 18D, DKI Jakarta 11560',
+      eventName:'Staff Gathering 2026',
+      eventTheme:'Let’s Refresh, Recharge, Reconnect.',
+      eventDate:'10–11 Oktober 2026',
+      eventPlace:'Puncak Bogor',
+      deadlineIso:'2026-09-15',
+      deadlineText:'15 September 2026',
+      proposalUrl:'https://drive.google.com/file/d/SAMPLE_PROPOSAL_FILE_ID/view',
+      supportChoices:['Door Prize / Barang','Nominal / Transfer','Voucher','Produk / Konsumsi','Lainnya'],
+      formOpen:true,
+      logoDataUrl:'assets/logo.png'
+    };
+    const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxqySP9zGQnEfXxZv4Gk79AUe463jjNu-WPYf5cLDmvIwoDRjFMT88QugbQWsLYf930kA/exec';
+
+    const $ = (id) => document.getElementById(id);
+
+    function init() {
+      $('logo').src = APP.logoDataUrl;
+      $('theme').textContent = APP.eventTheme;
+      $('companyName').textContent = APP.companyName;
+      $('companyAddress').textContent = APP.companyAddress;
+      $('eventTheme').textContent = APP.eventTheme;
+      $('eventDate').textContent = APP.eventDate;
+      $('eventPlace').textContent = APP.eventPlace;
+      $('deadlineText').textContent = APP.deadlineText;
+      $('deadlineHelp').textContent = 'Pilih tanggal pengiriman. Maksimal ' + APP.deadlineText + '.';
+      $('estimatedDate').max = APP.deadlineIso;
+
+      const proposal = $('proposalLink');
+      proposal.href = APP.proposalUrl;
+
+      APP.supportChoices.forEach(value => {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = value;
+        $('supportType').appendChild(opt);
+      });
+
+      if (!APP.formOpen) {
+        $('supportForm').style.display = 'none';
+        $('closedMessage').style.display = 'block';
+      }
+
+      $('supportForm').addEventListener('submit', handleSubmit);
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const status = $('statusBox');
+      status.className = 'status';
+      status.textContent = '';
+
+      if (!form.reportValidity()) return;
+
+      const payload = {
+        supplierName: $('supplierName').value.trim(),
+        picName: $('picName').value.trim(),
+        supplierEmail: $('supplierEmail').value.trim(),
+        supportType: $('supportType').value,
+        supportDetail: $('supportDetail').value.trim(),
+        estimatedDate: $('estimatedDate').value
+      };
+
+      if (payload.supportType.toLowerCase().includes('nominal') || payload.supportType.toLowerCase().includes('transfer')) {
+        const digits = payload.supportDetail.replace(/\D/g, '');
+        if (!digits || Number(digits) <= 0) {
+          showError('Untuk Nominal / Transfer, isi nominal angka pada Detail Support. Contoh: 5000000 atau Rp 5.000.000.');
+          return;
+        }
+      }
+
+      const btn = $('submitButton');
+      btn.disabled = true;
+      btn.innerHTML = 'Memproses <span class="loading-dot">•••</span>';
+
+      const iframe=document.createElement('iframe');
+      iframe.name='gasSubmitFrame'; iframe.style.display='none'; document.body.appendChild(iframe);
+      const postForm=document.createElement('form');
+      postForm.method='POST'; postForm.action=APPS_SCRIPT_URL; postForm.target='gasSubmitFrame'; postForm.style.display='none';
+      const field=document.createElement('input');
+      field.type='hidden'; field.name='payload'; field.value=JSON.stringify(payload);
+      postForm.appendChild(field); document.body.appendChild(postForm); postForm.submit();
+      setTimeout(() => {
+        btn.disabled=false; btn.textContent='✓ Dukungan Terkirim';
+        status.className='status ok';
+        status.innerHTML='<strong>Data telah dikirim.</strong> Sistem sedang memproses PDF dan email konfirmasi. Silakan cek email supplier beberapa saat lagi.';
+        form.reset(); $('estimatedDate').max=APP.deadlineIso;
+        setTimeout(()=>{btn.textContent='✈ Kirim Dukungan';},3000);
+        window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+        setTimeout(()=>{postForm.remove();iframe.remove();},15000);
+      },2500);
+    }
+
+    function showError(message) {
+      const status = $('statusBox');
+      status.className = 'status error';
+      status.textContent = message;
+      status.scrollIntoView({ behavior:'smooth', block:'center' });
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
