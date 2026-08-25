@@ -128,6 +128,17 @@
     .proposal-icon { font-size:27px; }
     .proposal strong { color:var(--maroon); display:block; margin-bottom:3px; }
     .proposal a { color:#1558c9; font-weight:700; word-break:break-word; }
+    .bank-card { margin:14px 0 0; border:1px solid #d8b06a; border-radius:14px; overflow:hidden; background:linear-gradient(135deg,#fffaf0,#fff3d7); box-shadow:0 5px 14px rgba(107,70,24,.07); }
+    .bank-head { display:flex; align-items:center; gap:10px; padding:11px 16px; color:#fff; background:linear-gradient(90deg,var(--maroon-dark),var(--maroon)); font-weight:700; font-size:14px; }
+    .bank-head .icon { font-size:20px; }
+    .bank-body { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:18px; padding:16px; }
+    .bank-details { display:grid; grid-template-columns:120px 12px 1fr; gap:7px 8px; font-size:13.5px; line-height:1.35; }
+    .bank-label { color:var(--muted); font-weight:700; }
+    .bank-sep { color:#a07b3b; font-weight:700; text-align:center; }
+    .bank-value { color:#2c241f; font-weight:700; word-break:break-word; }
+    .bank-account { color:var(--maroon); font-size:18px; letter-spacing:.4px; }
+    .copy-account { min-width:0; width:auto; padding:10px 14px; border-radius:9px; font-size:13px; box-shadow:none; white-space:nowrap; }
+    .bank-note { margin:0; padding:0 16px 14px; color:var(--muted); font-size:11.5px; line-height:1.5; }
     .deadline {
       margin-top:14px;
       background:#fff7e7;
@@ -168,6 +179,9 @@
       .body { padding:18px 14px 24px; }
       .event-lines { grid-template-columns:1fr; }
       .field, .field.span-6 { grid-column:span 12; }
+      .bank-body { grid-template-columns:1fr; gap:12px; }
+      .bank-details { grid-template-columns:105px 10px 1fr; }
+      .copy-account { width:100%; }
       button { min-width:0; width:100%; }
     }
   </style>
@@ -257,6 +271,22 @@
             </div>
           </div>
 
+          <div class="bank-card">
+            <div class="bank-head">
+              <span class="icon">🏦</span>
+              <span>Informasi Rekening Panitia</span>
+            </div>
+            <div class="bank-body">
+              <div class="bank-details">
+                <div class="bank-label">No. Rekening</div><div class="bank-sep">:</div><div id="bankAccount" class="bank-value bank-account"></div>
+                <div class="bank-label">Bank</div><div class="bank-sep">:</div><div id="bankName" class="bank-value"></div>
+                <div class="bank-label">Nama</div><div class="bank-sep">:</div><div id="bankHolder" class="bank-value"></div>
+              </div>
+              <button class="copy-account" type="button" onclick="copyBankAccount()">Salin No. Rekening</button>
+            </div>
+            <p class="bank-note">Untuk dukungan dalam bentuk nominal / transfer, silakan gunakan rekening di atas. Mohon cantumkan nama supplier pada berita atau keterangan transfer.</p>
+          </div>
+
           <div class="deadline">⏰ Batas pengiriman support paling lambat: <strong id="deadlineText"></strong>.</div>
 
           <div class="actions">
@@ -281,6 +311,9 @@
       deadlineIso:'2026-09-15',
       deadlineText:'15 September 2026',
       proposalUrl:'https://drive.google.com/file/d/1b0_qbK_gijJKW6IDvWddCYcv276kdewY/view?usp=drive_link',
+      bankAccount:'102425389626',
+      bankName:'Jago',
+      bankHolder:'Budi Setiawan',
       supportChoices:['Door Prize / Barang','Nominal / Transfer','Voucher','Produk / Konsumsi','Lainnya'],
       formOpen:true,
       logoDataUrl:'logo.png'
@@ -298,6 +331,9 @@
       $('eventDate').textContent = APP.eventDate;
       $('eventPlace').textContent = APP.eventPlace;
       $('deadlineText').textContent = APP.deadlineText;
+      $('bankAccount').textContent = APP.bankAccount;
+      $('bankName').textContent = APP.bankName;
+      $('bankHolder').textContent = APP.bankHolder;
       $('deadlineHelp').textContent = 'Pilih tanggal pengiriman. Maksimal ' + APP.deadlineText + '.';
       $('estimatedDate').max = APP.deadlineIso;
 
@@ -365,6 +401,19 @@
         window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
         setTimeout(()=>{postForm.remove();iframe.remove();},15000);
       },2500);
+    }
+
+    async function copyBankAccount() {
+      const account = APP.bankAccount || '';
+      try {
+        await navigator.clipboard.writeText(account);
+        const status = $('statusBox');
+        status.className = 'status ok';
+        status.innerHTML = '<strong>Nomor rekening disalin:</strong> ' + escapeHtml(account);
+        setTimeout(() => { status.className = 'status'; status.textContent = ''; }, 2500);
+      } catch (err) {
+        window.prompt('Salin nomor rekening berikut:', account);
+      }
     }
 
     function showError(message) {
